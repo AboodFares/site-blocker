@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Timer — Settings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">Focus Timer</span>
+            <span class="logo-tagline">Mindful browsing, built in.</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="status-dot" id="status-dot"></div>
+          <span class="status-label" id="status-label">Loading…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- Add site card -->
+      <section class="card add-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Track a Website</h2>
+            <p class="card-desc">Set how many minutes before a break is forced.</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <input id="domain-input" type="text" placeholder="reddit.com, youtube.com, …" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="input-wrap input-wrap--short">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <input id="limit-input" type="number" placeholder="30" min="1" max="1440" />
+            <span class="input-suffix">minutes</span>
+          </div>
+
+          <button id="add-btn" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Site
+          </button>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+      </section>
+
+      <!-- Tracked sites card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon card-icon--list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Tracked Sites</h2>
+            <p class="card-desc">Click the pencil to adjust the break interval.</p>
+          </div>
+        </div>
+
+        <div id="sites-list"></div>
+        <div id="sites-empty" class="empty-state" hidden>
+          <div class="empty-icon">🌐</div>
+          <p>No sites tracked yet.</p>
+          <span>Add one above to get started.</span>
+        </div>
+      </section>
+
+      <!-- Usage card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon card-icon--usage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6"  y1="20" x2="6"  y2="14"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Current Cycle</h2>
+            <p class="card-desc" id="today-date"></p>
+          </div>
+        </div>
+
+        <div id="usage-list"></div>
+        <div id="usage-empty" class="empty-state" hidden>
+          <div class="empty-icon">📊</div>
+          <p>No active cycle yet.</p>
+          <span>Start browsing a tracked site to see progress here.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Focus Timer &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; All data stays on your device.
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
