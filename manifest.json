@@ -3,7 +3,7 @@
   "name": "Focus Timer",
   "version": "1.0.0",
   "description": "Track time on websites and take automatic 5-minute breaks when you've browsed too long.",
-  "permissions": ["storage", "tabs", "alarms", "windows"],
+  "permissions": ["storage", "tabs", "alarms", "windows", "nativeMessaging"],
   "host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js"

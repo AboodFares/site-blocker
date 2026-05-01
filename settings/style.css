@@ -170,6 +170,10 @@ body {
 .card-icon--add svg { stroke: #818cf8; }
 .card-icon--list  { background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); }
 .card-icon--list svg { stroke: #a78bfa; }
+.card-icon--app   { background: rgba(244,114,182,0.12); border: 1px solid rgba(244,114,182,0.3); }
+.card-icon--app svg { stroke: #f472b6; }
+.card-icon--setup { background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); }
+.card-icon--setup svg { stroke: #34d399; }
 .card-icon--usage { background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.3); }
 .card-icon--usage svg { stroke: #60a5fa; }
 
@@ -475,6 +479,46 @@ body {
   font-size: 12px;
   color: var(--text-dimmer);
   letter-spacing: 0.04em;
+}
+
+/* ── Setup section ───────────────────────────────────────────────────────── */
+.setup-body { display: flex; flex-direction: column; gap: 20px; }
+
+.setup-status {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  font-size: 13px; color: var(--text-dim);
+}
+.setup-status .status-dot { flex-shrink: 0; }
+
+.setup-steps { display: flex; flex-direction: column; gap: 14px; }
+.step {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 13px; color: var(--text-dim); line-height: 1.6;
+}
+.step-num {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #818cf8;
+}
+.step strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+.ext-id {
+  display: inline-block; margin-top: 4px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px; color: #a5b4fc;
+  background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
+  padding: 3px 8px; border-radius: 6px; word-break: break-all;
+}
+
+.install-cmd {
+  margin-top: 6px; padding: 10px 12px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px; font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px; color: #34d399; white-space: pre-wrap; word-break: break-all;
+  line-height: 1.6;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────────────────────── */

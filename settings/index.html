@@ -110,6 +110,126 @@
         </div>
       </section>
 
+      <!-- Add app card -->
+      <section class="card add-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--app">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Track an Application</h2>
+            <p class="card-desc">Enter the exact app name as it appears in your Dock or Activity Monitor.</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
+            <input id="app-input" type="text" placeholder="Spotify, Figma, Slack, …" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="input-wrap input-wrap--short">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <input id="app-limit-input" type="number" placeholder="30" min="1" max="1440" />
+            <span class="input-suffix">minutes</span>
+          </div>
+
+          <button id="add-app-btn" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add App
+          </button>
+        </div>
+
+        <p id="app-form-error" class="form-error" hidden></p>
+      </section>
+
+      <!-- Tracked apps card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon card-icon--app">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Tracked Applications</h2>
+            <p class="card-desc">Click the pencil to adjust the break interval.</p>
+          </div>
+        </div>
+
+        <div id="apps-list"></div>
+        <div id="apps-empty" class="empty-state" hidden>
+          <div class="empty-icon">🖥️</div>
+          <p>No apps tracked yet.</p>
+          <span>Add one above to get started.</span>
+        </div>
+      </section>
+
+      <!-- Native host setup card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon card-icon--setup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">App Tracking Setup</h2>
+            <p class="card-desc">One-time install required for native app tracking.</p>
+          </div>
+        </div>
+
+        <div class="setup-body">
+          <div class="setup-status">
+            <div class="status-dot" id="native-dot"></div>
+            <span id="native-label">Checking connection…</span>
+          </div>
+
+          <div class="setup-steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Your extension ID:</strong>
+                <code id="ext-id" class="ext-id">loading…</code>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div>
+                Open Terminal and run:
+                <pre id="install-cmd" class="install-cmd">bash /Users/…/site-blocker/host/install.sh &lt;extension-id&gt;</pre>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div>Reload the extension at <code>chrome://extensions</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Usage card -->
       <section class="card">
         <div class="card-header">
@@ -130,7 +250,7 @@
         <div id="usage-empty" class="empty-state" hidden>
           <div class="empty-icon">📊</div>
           <p>No active cycle yet.</p>
-          <span>Start browsing a tracked site to see progress here.</span>
+          <span>Start browsing a tracked site or app to see progress here.</span>
         </div>
       </section>
 
